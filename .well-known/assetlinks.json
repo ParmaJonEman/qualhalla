@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.qualhalla.woowoofrequencygenerator",
+      "sha256_cert_fingerprints": [
+        "8C:7C:DD:24:1C:E2:95:68:54:E8:14:6D:52:47:8C:51:21:AE:69:32:DF:8A:23:78:5B:9C:27:5E:6A:63:2C:A0"
+      ]
+    }
+  }
+]
