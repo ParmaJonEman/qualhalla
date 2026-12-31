@@ -50,7 +50,8 @@ a{color:var(--gold)}
     <a class="btn main" id="open" href="#">Open in Woo Woo</a>
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.qualhalla.woowoofrequencygenerator">Get it on Google Play</a>
     <button class="btn" type="button" data-copy>Copy the link</button>
-    <p class="help">Just installed the app, or the button did nothing? Copy the link, then in the app tap the crystal, Import, and Paste a link. This needs the latest version of the app.</p>
+    <p class="help">Nothing happened, or it took you to Google Play? Install or update Woo Woo there, then come back and tap Open again.</p>
+    <p class="help">Still nothing? Copy the link. In the app, tap the crystal, then Import, then Paste a link.</p>
   </div>
   <div id="ios" hidden>
     <a class="btn main" href="https://apps.apple.com/us/app/woo-woo-frequency-generator/id6794144015">See it on the App Store</a>
@@ -141,7 +142,10 @@ a{color:var(--gold)}
       $("count").textContent = "It may have been cut off on the way. Ask for it again, or as a file.";
       return;
     }
-    $("open").href = "woowoo://open#" + payload;
+    // Naming the app sends people without it, or with a version too old to
+    // open this, to its Google Play page instead of nowhere.
+    $("open").href = "intent://open#" + payload
+      + "#Intent;scheme=woowoo;package=com.qualhalla.woowoofrequencygenerator;end";
     $(platform).hidden = false;
     // An old browser can't unpack it, but the app still can.
     if (typeof DecompressionStream === "undefined") {
